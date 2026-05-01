@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS PRODUCT(
+    PRO_ID TEXT PRIMARY KEY,
+    PRO_NAME TEXT,
+    PRO_PRICE TEXT,
+    PRO_COM TEXT
+);
+
+INSERT INTO PRODUCT (PRO_ID, PRO_NAME, PRO_PRICE, PRO_COM) VALUES
+("101", "MOTHER BOARD", "3200", "15"),
+("102", "KEYBOARD", "1500", "10"),
+("103", "MOUSE", "800", "5"),
+("104", "PRINTER", "5000", "20"),
+("105", "SCANNER", "3000", "12");
+
+SELECT pro_name, pro_price
+    FROM PRODUCT
+    WHERE pro_price =
+    (SELECT MIN(pro_price) FROM PRODUCT);
+SELECT pro_name, pro_price
+    FROM PRODUCT
+    WHERE pro_price =
+    (SELECT MAX(pro_price) FROM PRODUCT);
